@@ -2,7 +2,13 @@
 
 > A full-stack URL shortener application featuring a sleek UI, click analytics, custom aliases, and rate limiting.
 
-**Public preview:** [Browser-only demo](https://naveen798933.github.io/url-shortner/). This preview demonstrates aliases and local click counts; the actual Node/MongoDB service is needed for persistent public short URLs.
+**Worker deployment:** [LinkLite](https://linklite.naveen798933.workers.dev/) — Cloudflare Workers + D1, with persistent mappings, public redirects and analytics. Deployment and database bindings have been provisioned; public browser connectivity remains to be verified.
+
+**Static preview:** [Browser-only demo](https://naveen798933.github.io/url-shortner/) — a separate local-only demonstration.
+
+See [Worker build, tests and deployment](worker/README.md). The original Express/MongoDB implementation remains available below.
+
+## Original Express/MongoDB implementation
 
 ## Features
 - **Modern UI**: A responsive, beautifully designed frontend interface.
