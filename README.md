@@ -2,6 +2,8 @@
 
 > A full-stack URL shortener application featuring a sleek UI, click analytics, custom aliases, and rate limiting.
 
+**Public preview:** [Browser-only demo](https://naveen798933.github.io/url-shortner/). This preview demonstrates aliases and local click counts; the actual Node/MongoDB service is needed for persistent public short URLs.
+
 ## Features
 - **Modern UI**: A responsive, beautifully designed frontend interface.
 - **Custom Aliases**: Choose your own custom links (e.g. `http://localhost:5000/my-custom-link`).
