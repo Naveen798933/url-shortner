@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const validUrl = require('valid-url');
+const { isHttpUrl, getBaseUrl } = require('../config/urls');
 const { nanoid } = require('nanoid');
 const rateLimit = require('express-rate-limit');
 
@@ -17,11 +17,11 @@ const shortenLimiter = rateLimit({
 // @desc      Create short URL
 router.post('/shorten', shortenLimiter, async (req, res) => {
   const { longUrl, customAlias } = req.body;
-  const baseUrl = process.env.BASE_URL;
+  const baseUrl = getBaseUrl(process.env.BASE_URL);
 
   // Check base url
-  if (!validUrl.isUri(baseUrl)) {
-    return res.status(401).json('Invalid base url');
+  if (!baseUrl) {
+    return res.status(503).json('Shortener base URL is not configured');
   }
 
   // Check long url format and length
@@ -29,14 +29,14 @@ router.post('/shorten', shortenLimiter, async (req, res) => {
     return res.status(400).json('Invalid long url or exceeds 2000 characters');
   }
 
-  if (!validUrl.isUri(longUrl)) {
-    return res.status(401).json('Invalid long url');
+  if (!isHttpUrl(longUrl)) {
+    return res.status(400).json('Only valid HTTP or HTTPS URLs are supported');
   }
 
   // Handle custom alias
   let urlCode;
   if (customAlias) {
-    if (!/^[a-zA-Z0-9_-]+$/.test(customAlias)) {
+    if (typeof customAlias !== 'string' || !/^[a-zA-Z0-9_-]{1,64}$/.test(customAlias) || ['api', 'healthz', 'index.html', 'app.js', 'style.css'].includes(customAlias.toLowerCase())) {
       return res.status(400).json('Invalid custom alias format');
     }
     urlCode = customAlias;

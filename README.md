@@ -23,13 +23,13 @@ npm start
 
 ## Setup & Configuration
 
-Edit `config/default.json` and provide your MongoDB connection string (`mongoURI`).
-```json
-{
-  "mongoURI": "mongodb+srv://<user>:<password>@cluster0.mongodb.net/shortener",
-  "baseUrl": "http://localhost:5000"
-}
-```
+Copy `.env.example` to `.env` locally, or set these keys in your hosting dashboard:
+
+- `MONGO_URI`: MongoDB connection URI (keep it secret).
+- `BASE_URL`: Public origin of this service (e.g. `https://your-service.onrender.com`).
+- `PORT`: Platform-provided port, default `5000`.
+
+For Node hosting, use `npm ci` as the build command and `npm start` as the start command. Set the health check path to `/healthz`. GitHub Pages is not a suitable host for this server-backed app.
 
 ## API Endpoints
 
