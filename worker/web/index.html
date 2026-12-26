@@ -1,19 +1,19 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Create shareable short links, custom aliases and track total visits."><title>LinkLite — URL Shortener</title><link rel="stylesheet" href="/style.css"></head>
-<body><main class="shell">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Create shareable short links, custom aliases and track total visits."><title>LinkLite — URL Shortener</title><link rel="stylesheet" href="/style.css?v=2"></head>
+<body data-public-origin="PUBLIC_ORIGIN_PLACEHOLDER" data-legacy-origin="LEGACY_ORIGIN_PLACEHOLDER"><main class="shell">
 <header><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">↗</span> LinkLite</a><span class="badge"><span></span> Live service</span></header>
-<section class="hero"><h1>Long links.<br><em>Shorter stories.</em></h1><p>Create a shareable short URL and measure every redirect — all in one place.</p></section>
+<section class="hero"><h1>Shorter links.<br><em>Measurable results.</em></h1><p>Turn long URLs into genuinely shorter, shareable links. Track total redirects in real time.</p></section>
 <div class="workspace">
 <section class="panel" aria-labelledby="create-heading"><h2 id="create-heading">Create a short link</h2>
 <form id="shorten-form"><label for="long-url">Destination URL</label><input type="url" id="long-url" placeholder="https://example.com/your-long-page" maxlength="2000" required autocomplete="url">
-<label for="custom-alias">Custom alias <span>optional</span></label><div class="alias-input"><span id="origin-prefix"></span><input type="text" id="custom-alias" placeholder="my-link" maxlength="64" pattern="[a-zA-Z0-9_\-]+" autocapitalize="none" autocomplete="off"></div><p class="hint">Letters, numbers, underscores or hyphens. Aliases are case-insensitive.</p><button type="submit" id="submit-btn">Shorten URL <span>↗</span></button></form>
+<label for="custom-alias">Custom alias <span>optional</span></label><div class="alias-input"><span id="origin-prefix"></span><input type="text" id="custom-alias" placeholder="my-link" maxlength="64" pattern="[a-zA-Z0-9_\-]+" autocapitalize="none" autocomplete="off"></div><p class="hint">Leave blank for a compact 4–5 character code. Custom aliases must make the resulting URL shorter than the original.</p><button type="submit" id="submit-btn">Shorten URL <span>↗</span></button></form>
 <p id="create-status" class="message" role="status" aria-live="polite"></p>
-<p class="small">Short links and their destinations are public. Never shorten passwords, personal tokens or private URLs.</p></section>
+<p id="length-preview" class="hint" role="status"></p><p class="small">Short links and their destinations are public. Never shorten passwords, personal tokens or private URLs.</p></section>
 <section class="panel" aria-labelledby="analytics-heading"><h2 id="analytics-heading">Link analytics</h2><p class="small">Find an existing short link and see its total redirects.</p>
 <form id="stats-form"><label for="stats-code">Short URL or alias</label><div class="row"><input type="text" id="stats-code" placeholder="my-link" required maxlength="300"><button class="secondary" type="submit" id="stats-btn">Look up</button></div></form>
-<p id="stats-status" class="message" role="status" aria-live="polite"></p><div id="result" hidden><div class="result-item"><span class="muted">Short link</span><a id="short-url" target="_blank" rel="noopener noreferrer"></a><button type="button" class="secondary" id="copy-btn">Copy link</button></div>
+<p id="stats-status" class="message" role="status" aria-live="polite"></p><div id="result" hidden><div class="result-item"><span class="muted">Short link</span><a id="short-url" target="_blank" rel="noopener noreferrer"></a><button type="button" class="secondary" id="copy-btn">Copy link</button><p id="savings" class="savings"></p></div>
 <div class="metrics"><div><span class="muted">Total redirects</span><strong id="clicks-count">0</strong></div><div><span class="muted">Last redirect</span><strong id="last-clicked">—</strong></div></div>
 <div class="details"><span class="muted">Destination (check before opening)</span><p id="destination"></p><span class="muted">Created <span id="created-at"></span></span></div><button type="button" class="secondary" id="refresh-btn">Refresh analytics</button></div>
 </section></div>
 <footer>Links persist in the database. Analytics count redirects, not unique visitors. <a href="https://github.com/Naveen798933/url-shortner" target="_blank" rel="noopener noreferrer">GitHub</a></footer>
-</main><script src="/app.js" defer></script></body></html>
+</main><script src="/app.js?v=2" defer></script></body></html>

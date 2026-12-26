@@ -2,7 +2,7 @@
 
 > A full-stack URL shortener application featuring a sleek UI, click analytics, custom aliases, and rate limiting.
 
-**Worker deployment:** [LinkLite](https://linklite.naveen798933.workers.dev/) — Cloudflare Workers + D1, with persistent mappings, public redirects and analytics. Deployment and database bindings have been provisioned; public browser connectivity remains to be verified.
+**Live service:** [LinkLite](https://nvln.pages.dev/) — compact free domain, 4–5 character automatic codes, persistent D1 mappings, real redirects and analytics. The original workers.dev links remain supported. New links are created only when the full resulting URL is shorter than its destination. Browser-tested creation, redirect and click counts.
 
 **Static preview:** [Browser-only demo](https://naveen798933.github.io/url-shortner/) — a separate local-only demonstration.
 
